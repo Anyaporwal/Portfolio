@@ -32,9 +32,9 @@ export function Hero() {
               sequence={[
                 "Hi, I'm Anya Porwal",
                 2500,
-                "Hi, I'm a Data Science Student",
-                2500,
                 "Hi, I'm a Frontend Developer",
+                2500,
+                "Hi, I'm a Java Full Stack Developer",
                 2500,
                 "Hi, I'm an Aspiring Software Developer",
                 2500,

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -5,7 +6,8 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 const projects = [
   {
     title: "CrimeGuard",
-    category: ["Full Stack", "Frontend", "AI/ML"],
+    category: ["Full Stack", "Frontend"],
+    tags: ["AI/ML"],
     description:
       "Built an AI-powered Crime Hotspot Prediction and Safety Analytics System using DBSCAN clustering to identify crime-prone regions from geospatial datasets. Implemented safest-route recommendation using OSRM API with hotspot-based risk scoring, real-time alerts, incident reporting, authentication, women safety SOS, and GeoJSON-based visual analytics.",
     github: "https://github.com/Anyaporwal/MiniProject_6th_sem",
@@ -20,7 +22,8 @@ const projects = [
   },
   {
     title: "RCOEM Question Bank System",
-    category: ["Full Stack", "Frontend", "AI/ML"],
+    category: ["Full Stack", "Frontend"],
+    tags: ["AI/ML"],
     description:
       "Developed a centralized MERN platform for managing academic question repositories. Automated PDF parsing, data extraction, and AI-based subject classification. Integrated semantic AI-powered search, analytics-based filtering, JWT authentication, and a responsive admin dashboard for dynamic content management.",
     github: "https://github.com/Anyaporwal/RCOEM_RBU_Question_Bank",
@@ -35,22 +38,22 @@ const projects = [
     year: "2026 - Present",
   },
   {
-  title: "Flight Management System",
-  category: ["Full Stack"],
-  description:
-    "Built a full-stack Flight Management System with React, Spring Boot, MySQL, and Docker, implementing Create, Read, Search, and Delete operations, RESTful APIs, JPA/Hibernate integration, Axios-based frontend communication, and JUnit testing.Practice project developed to strengthen Spring Boot CRUD operations and REST API development. ",
-  github: "https://github.com/Anyaporwal/Flight_Management_System",
-  stack: [
-    "Spring Boot",
-    "Java",
-    "React.js",
-    "MySQL",
-    "Hibernate",
-    "Docker"
-  ],
-  year: "2026",
+    title: "Flight Management System",
+    category: ["Full Stack", "Java Backend"],
+    description:
+      "Built a full-stack Flight Management System with React, Spring Boot, MySQL, and Docker, implementing Create, Read, Search, and Delete operations, RESTful APIs, JPA/Hibernate integration, Axios-based frontend communication, and JUnit testing. Practice project developed to strengthen Spring Boot CRUD operations and REST API development.",
+    github: "https://github.com/Anyaporwal/Flight_Management_System",
+    stack: [
+      "Spring Boot",
+      "Java",
+      "React.js",
+      "MySQL",
+      "Hibernate",
+      "Docker",
+    ],
+    year: "2026",
   },
-      {
+  {
     title: "Library Search Lite",
     category: ["Frontend"],
     description:
@@ -62,13 +65,14 @@ const projects = [
       "CSS3",
       "JavaScript",
       "Local Storage",
-      "Responsive Design"
+      "Responsive Design",
     ],
     year: "2025",
   },
   {
     title: "E-Commerce Product Review Intelligence System",
-    category: ["AI/ML", "Data Science"],
+    category: ["Data Analytics"],
+    tags: ["AI/ML", "NLP"],
     description:
       "Developed an end-to-end NLP analytics system to analyze Amazon product reviews and generate actionable business insights. Implemented VADER sentiment analysis and TF-IDF with Logistic Regression classification. Built an interactive Streamlit dashboard for sentiment trends, product performance, and customer insights.",
     demo: "https://e-comproreviewai.streamlit.app/",
@@ -85,7 +89,7 @@ const projects = [
   },
   {
     title: "Car Sales Analytics Dashboard",
-    category: ["Data Science"],
+    category: ["Data Analytics"],
     description:
       "Developed an interactive Power BI dashboard to analyze sales performance, revenue trends, and customer purchasing patterns across multiple car brands. Performed data cleaning and transformation using SQL and Excel, designed KPI dashboards, and generated actionable insights through trend analysis and reporting.",
     github: "https://github.com/Anyaporwal/Car_Sales_Analytics_Dashboard",
@@ -104,8 +108,8 @@ const filters = [
   "All",
   "Frontend",
   "Full Stack",
-  "AI/ML",
-  "Data Science",
+  "Java Backend",
+  "Data Analytics",
 ];
 
 export function Projects() {
@@ -113,11 +117,11 @@ export function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filteredProjects =
-  activeFilter === "All"
-    ? projects
-    : projects.filter((project) =>
-        project.category.includes(activeFilter)
-      );
+    activeFilter === "All"
+      ? projects
+      : projects.filter((project) =>
+          project.category.includes(activeFilter)
+        );
 
   return (
     <section
@@ -171,31 +175,44 @@ export function Projects() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/10 via-fuchsia-500/5 to-emerald-400/10 opacity-0 transition group-hover:opacity-100" />
 
               <div className="relative flex-1">
-                <div className="mb-3 flex items-center justify-between">
+                {/* Project Title and Categories */}
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                     {project.title}
                   </h3>
 
                   <div className="flex flex-wrap justify-end gap-1">
                     {project.category.map((cat) => (
-                    <span
-                      key={cat}
-                      className="rounded-full bg-accent/10 px-2 py-1 text-[10px] font-semibold text-accent"
-                    >
-                      {cat}
-                    </span>
-                  ))}
+                      <span
+                        key={cat}
+                        className="rounded-full bg-accent/10 px-2 py-1 text-[10px] font-semibold text-accent"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                </div>
 
-                
+                {/* Specialization Tags */}
+                {project.tags && (
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-purple-100 px-2 py-1 text-[10px] font-semibold text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
-                
-
+                {/* Description */}
                 <p className="mb-3 text-xs text-slate-600 dark:text-slate-300">
                   {project.description}
                 </p>
 
+                {/* Technology Stack */}
                 <div className="mb-4 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
@@ -208,6 +225,7 @@ export function Projects() {
                 </div>
               </div>
 
+              {/* Project Links and Year */}
               <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-800">
                 <div className="flex gap-3">
                   {project.demo && (

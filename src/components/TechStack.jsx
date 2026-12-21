@@ -1,3 +1,4 @@
+
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const skillCategories = [
@@ -5,7 +6,6 @@ const skillCategories = [
     title: "💻 Programming Languages",
     skills: [
       { name: "Java", icon: "devicon-java-plain colored" },
-      { name: "Python", icon: "devicon-python-plain colored" },
       { name: "JavaScript", icon: "devicon-javascript-plain colored" },
     ],
   },
@@ -35,10 +35,12 @@ const skillCategories = [
     ],
   },
   {
-  title: "🛠️ Tools & Platforms",
+    title: "🛠️ Tools & Platforms",
     skills: [
       { name: "Git", icon: "devicon-git-plain colored" },
       { name: "GitHub", icon: "devicon-github-original colored" },
+      { name: "Docker", icon: "devicon-docker-plain colored" },
+      { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark colored" },
       { name: "VS Code", icon: "devicon-vscode-plain colored" },
       { name: "IntelliJ IDEA", icon: "devicon-intellij-plain colored" },
       { name: "Netlify", icon: "devicon-netlify-plain colored" },
@@ -50,6 +52,18 @@ const skillCategories = [
 
 export function TechStack() {
   const { ref, isVisible } = useScrollReveal();
+
+  const skillColumns = [
+    [
+      skillCategories[0],
+      skillCategories[2],
+      skillCategories[4],
+    ],
+    [
+      skillCategories[1],
+      skillCategories[3],
+    ],
+  ];
 
   return (
     <section
@@ -74,32 +88,36 @@ export function TechStack() {
         </div>
 
         {/* Skill Category Cards */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {skillCategories.map((category) => (
-            <div
-              key={category.title}
-              className="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-slate-950/50"
-            >
-              {/* Category Heading */}
-              <h3 className="mb-5 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                {category.title}
-              </h3>
+        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
+          {skillColumns.map((column, columnIndex) => (
+            <div key={columnIndex} className="grid content-start gap-5">
+              {column.map((category) => (
+                <div
+                  key={category.title}
+                  className="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-slate-950/50"
+                >
+                  {/* Category Heading */}
+                  <h3 className="mb-5 text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    {category.title}
+                  </h3>
 
-              {/* Skills */}
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 transition-all duration-300 hover:scale-105 hover:border-accent hover:bg-accent/5 dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <i className={`${skill.icon} text-2xl`}></i>
+                  {/* Skills */}
+                  <div className="flex flex-wrap gap-3">
+                    {category.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 transition-all duration-300 hover:scale-105 hover:border-accent hover:bg-accent/5 dark:border-slate-700 dark:bg-slate-900"
+                      >
+                        <i className={`${skill.icon} text-2xl`}></i>
 
-                    <span className="text-sm font-medium text-slate-800 dark:text-slate-100">
-                      {skill.name}
-                    </span>
+                        <span className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                          {skill.name}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           ))}
         </div>
